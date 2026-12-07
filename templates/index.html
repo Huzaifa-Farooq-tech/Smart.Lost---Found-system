@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">COMMUNITY ITEM RECOVERY</p>
+  <h1>Smart Lost and Found System</h1>
+  <p>This is the initial project setup. Users can create an account and log in.</p>
+  {% if not session.get('user_id') %}
+    <a class="btn" href="{{ url_for('register') }}">Create account</a>
+    <a class="btn secondary" href="{{ url_for('login') }}">Login</a>
+  {% else %}
+    <p>You are logged in as {{ session.get('user_name') }}.</p>
+  {% endif %}
+</section>
+{% endblock %}
