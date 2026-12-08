@@ -1,0 +1,1 @@
+Team Lead owns app.py, database.py, templates/, static/, README.md and requirements.txt. The complete application runs after all members merge their files into the same repository.
