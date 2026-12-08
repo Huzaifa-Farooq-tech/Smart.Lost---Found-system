@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<h1>Admin Dashboard</h1><h2>Pending claims (FIFO Queue)</h2>
+{% for claim in claims %}<article class="card"><h3>{{ claim.item_title }}</h3><p>Claimant: {{ claim.claimant }}</p><p>{{ claim.message }}</p>
+<form class="inline" method="post" action="{{ url_for('decide_claim', claim_id=claim.id, decision='approved') }}"><button>Approve</button></form>
+<form class="inline" method="post" action="{{ url_for('decide_claim', claim_id=claim.id, decision='rejected') }}"><button class="danger">Reject</button></form></article>
+{% else %}<p>No pending claims.</p>{% endfor %}{% endblock %}

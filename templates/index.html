@@ -1,14 +1,7 @@
-{% extends "base.html" %}
-{% block content %}
-<section class="hero">
-  <p class="eyebrow">COMMUNITY ITEM RECOVERY</p>
-  <h1>Smart Lost and Found System</h1>
-  <p>This is the initial project setup. Users can create an account and log in.</p>
-  {% if not session.get('user_id') %}
-    <a class="btn" href="{{ url_for('register') }}">Create account</a>
-    <a class="btn secondary" href="{{ url_for('login') }}">Login</a>
-  {% else %}
-    <p>You are logged in as {{ session.get('user_name') }}.</p>
-  {% endif %}
-</section>
-{% endblock %}
+{% extends "base.html" %}{% block content %}
+<section class="hero"><p class="eyebrow">COMMUNITY ITEM RECOVERY</p><h1>Lost something? Found something?</h1>
+<p>Report items and help return belongings to their owners.</p><a class="btn" href="{{ url_for('search') }}">Browse reports</a>
+{% if not session.get('user_id') %}<a class="btn secondary" href="{{ url_for('register') }}">Create account</a>{% endif %}</section>
+<h2>Recent reports</h2><div class="cards">{% for item in items %}<article class="card"><span class="tag">{{ item.item_type }}</span>
+<h3>{{ item.title }}</h3><p>{{ item.category }} · {{ item.location }}</p><p>{{ item.description }}</p></article>
+{% else %}<p>No reports yet. Sign in to add the first report.</p>{% endfor %}</div>{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}<section class="panel"><h1>{{ 'Edit report' if item else 'Report an item' }}</h1>
+<form method="post"><label>Item title</label><input name="title" required value="{{ item.title if item else '' }}">
+<label>Category</label><input name="category" required placeholder="e.g. Electronics" value="{{ item.category if item else '' }}">
+<label>Location</label><input name="location" required value="{{ item.location if item else '' }}">
+<label>Type</label><select name="item_type"><option {% if item and item.item_type == 'Lost' %}selected{% endif %}>Lost</option><option {% if item and item.item_type == 'Found' %}selected{% endif %}>Found</option></select>
+<label>Description</label><textarea name="description" required>{{ item.description if item else '' }}</textarea>
+<label>Contact details (optional)</label><input name="contact" value="{{ item.contact if item else '' }}"><button>Save report</button></form></section>{% endblock %}
