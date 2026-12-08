@@ -1,0 +1,5 @@
+INTEGRATION NOTE
+This member's files are part of the shared Smart Lost and Found System repository.
+Push these files to your assigned GitHub branch using the exact filenames and paths.
+The complete application runs only after all members' files are merged.
+See the main project README for setup and run instructions.
