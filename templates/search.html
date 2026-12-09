@@ -1,8 +1,8 @@
-{% extends "base.html" %}{% block content %}<h1>Search item reports</h1><form class="searchbar" method="get">
-<input name="q" placeholder="Search title, description or location" value="{{ q }}">
-<input name="category" placeholder="Category (optional)" value="{{ category }}"><button>Search</button></form>
-<div class="cards">{% for item in items %}<article class="card"><span class="tag">{{ item.item_type }}</span><h3>{{ item.title }}</h3>
-<p>{{ item.category }} · {{ item.location }}</p><p>{{ item.description }}</p><small>Reported by {{ item.owner_name }}</small>
-{% if session.get('user_id') and item.user_id != session.get('user_id') %}<form method="post" action="{{ url_for('submit_claim', item_id=item.id) }}">
-<textarea name="message" placeholder="Explain why this item belongs to you" required></textarea><button>Submit claim</button></form>{% endif %}</article>
-{% else %}<p>No matching reports found.</p>{% endfor %}</div>{% endblock %}
+{% extends "base.html" %}{% import "macros.html" as ui %}{% block content %}<h1>Search reports</h1>
+<form class="searchbar" method="get"><input name="q" aria-label="Keyword" placeholder="Title, description or location" value="{{ q }}">
+<input name="category" aria-label="Category" placeholder="Category (optional)" value="{{ category }}"><button>Search</button>{% if q or category %}<a class="btn ghost" href="{{ url_for('search') }}">Clear</a>{% endif %}</form>
+<p class="meta">Reports found: {{ items|length }}</p>
+<div class="cards">{% for item in items %}<article class="card tagcard {{ item.item_type|lower }}">{{ ui.head(item) }}<p>{{ item.description }}</p><p class="meta">Reported by {{ item.owner_name }}</p>
+{% if session.get('user_id') and item.user_id != session.get('user_id') %}<details><summary>Claim this item</summary><form method="post" action="{{ url_for('submit_claim', item_id=item.id) }}">
+<textarea name="message" aria-label="Claim message" placeholder="Describe details that show it belongs to you" required></textarea><button>Submit claim</button></form></details>{% endif %}</article>
+{% else %}<div class="empty">No matching reports. Try a shorter keyword or clear the category.</div>{% endfor %}</div>{% endblock %}
