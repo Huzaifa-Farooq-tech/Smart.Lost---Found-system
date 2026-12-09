@@ -1,7 +1,6 @@
-{% extends "base.html" %}{% block content %}
-<section class="hero"><p class="eyebrow">COMMUNITY ITEM RECOVERY</p><h1>Lost something? Found something?</h1>
-<p>Report items and help return belongings to their owners.</p><a class="btn" href="{{ url_for('search') }}">Browse reports</a>
-{% if not session.get('user_id') %}<a class="btn secondary" href="{{ url_for('register') }}">Create account</a>{% endif %}</section>
-<h2>Recent reports</h2><div class="cards">{% for item in items %}<article class="card"><span class="tag">{{ item.item_type }}</span>
-<h3>{{ item.title }}</h3><p>{{ item.category }} · {{ item.location }}</p><p>{{ item.description }}</p></article>
-{% else %}<p>No reports yet. Sign in to add the first report.</p>{% endfor %}</div>{% endblock %}
+{% extends "base.html" %}{% import "macros.html" as ui %}{% block content %}
+<section class="hero"><h1>Lost something? Let’s help you find it.</h1><p>Search reports from your community, or post what you’ve lost or found.</p>
+<form class="searchbar" action="{{ url_for('search') }}"><input name="q" aria-label="Search reports" placeholder="Try wallet, keys or library"><button>Search reports</button></form>
+<a href="{{ url_for('new_item') }}">Report a lost or found item</a></section>
+<h2>Recent reports</h2><div class="cards">{% for item in items %}<article class="card tagcard {{ item.item_type|lower }}">{{ ui.head(item) }}<p>{{ item.description }}</p></article>
+{% else %}<div class="empty">No reports yet. Be the first to add one.</div>{% endfor %}</div>{% endblock %}

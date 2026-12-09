@@ -1,4 +1,4 @@
-{% extends "base.html" %}{% block content %}<section class="panel"><h1>Create account</h1><form method="post">
-<label>Full name</label><input name="name" required><label>Email</label><input name="email" type="email" required>
-<label>Password (minimum 6 characters)</label><input name="password" type="password" minlength="6" required>
-<button>Create account</button></form></section>{% endblock %}
+{% extends "base.html" %}{% block content %}<section class="card panel"><h1>Create account</h1><form method="post">
+<label for="n">Full name</label><input id="n" name="name" autocomplete="name" required><label for="e">Email</label><input id="e" name="email" type="email" autocomplete="email" required>
+<label for="p">Password (at least 6 characters)</label><input id="p" name="password" type="password" minlength="6" autocomplete="new-password" required>
+<button>Create account</button></form><p class="row">Already registered? <a href="{{ url_for('login') }}">Log in</a></p></section>{% endblock %}

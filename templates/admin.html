@@ -1,5 +1,8 @@
-{% extends "base.html" %}{% block content %}<h1>Admin Dashboard</h1><h2>Pending claims (FIFO Queue)</h2>
-{% for claim in claims %}<article class="card"><h3>{{ claim.item_title }}</h3><p>Claimant: {{ claim.claimant }}</p><p>{{ claim.message }}</p>
-<form class="inline" method="post" action="{{ url_for('decide_claim', claim_id=claim.id, decision='approved') }}"><button>Approve</button></form>
-<form class="inline" method="post" action="{{ url_for('decide_claim', claim_id=claim.id, decision='rejected') }}"><button class="danger">Reject</button></form></article>
-{% else %}<p>No pending claims.</p>{% endfor %}{% endblock %}
+{% extends "base.html" %}{% block content %}<h1>Admin dashboard</h1><p class="meta">Pending claims: {{ claims|length }}. Total reports: {{ items|length }}.</p>
+<h2>Pending claims, oldest first</h2><div class="cards">
+{% for claim in claims %}<article class="card"><span class="badge pending">Pending</span><h3>{{ claim.item_title }}</h3><p class="meta">Claimed by {{ claim.claimant }}</p><p>{{ claim.message }}</p><div class="row">
+<form method="post" action="{{ url_for('decide_claim', claim_id=claim.id, decision='approved') }}"><button>Approve</button></form>
+<form method="post" action="{{ url_for('decide_claim', claim_id=claim.id, decision='rejected') }}"><button class="danger">Reject</button></form></div></article>
+{% else %}<div class="empty">All caught up. There are no claims to review.</div>{% endfor %}</div>
+<h2>All reports</h2><div class="card table"><table><tr><th>Item</th><th>Type</th><th>Location</th><th>Reported by</th><th>Action</th></tr>
+{% for item in items %}<tr><td>{{ item.title }}</td><td><span class="badge {{ item.item_type|lower }}">{{ item.item_type }}</span></td><td>{{ item.location }}</td><td>{{ item.owner_name }}</td><td><a href="{{ url_for('edit_item', item_id=item.id) }}">Edit</a></td></tr>{% endfor %}</table></div>{% endblock %}

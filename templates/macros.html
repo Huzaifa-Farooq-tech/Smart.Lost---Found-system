@@ -1,0 +1,2 @@
+{% macro head(item) %}<span class="badge {{ item.item_type|lower }}">{{ item.item_type }}</span>
+<h3>{{ item.title }}</h3><p class="meta">{{ item.category }}, {{ item.location }}{% if item.created_at %}<br>Reported {{ item.created_at[:10] }}{% endif %}</p>{% endmacro %}

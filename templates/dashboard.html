@@ -1,6 +1,7 @@
-{% extends "base.html" %}{% block content %}<div class="heading-row"><div><h1>My Dashboard</h1><p>Welcome, {{ session.get('user_name') }}.</p></div>
-<a class="btn" href="{{ url_for('new_item') }}">+ Report an item</a></div><h2>My item reports</h2><div class="cards">
-{% for item in items %}<article class="card"><span class="tag">{{ item.item_type }}</span><h3>{{ item.title }}</h3><p>{{ item.category }} · {{ item.location }}</p>
-<a href="{{ url_for('edit_item', item_id=item.id) }}">Edit</a><form class="inline" method="post" action="{{ url_for('delete_item', item_id=item.id) }}"><button class="danger">Delete</button></form></article>
-{% else %}<p>You have not submitted any reports.</p>{% endfor %}</div><h2>My claims</h2>
-{% for claim in claims %}<article class="card"><b>{{ claim.item_title }}</b> — {{ claim.status }}<p>{{ claim.message }}</p></article>{% else %}<p>No claim requests yet.</p>{% endfor %}{% endblock %}
+{% extends "base.html" %}{% import "macros.html" as ui %}{% block content %}<div class="row between"><div><h1>Hello, {{ session.get('user_name') }}</h1><p class="meta">Your reports: {{ items|length }}. Your claims: {{ claims|length }}.</p></div>
+<a class="btn" href="{{ url_for('new_item') }}">Report an item</a></div><h2>My reports</h2><div class="cards">
+{% for item in items %}<article class="card tagcard {{ item.item_type|lower }}">{{ ui.head(item) }}<div class="row"><a class="btn ghost" href="{{ url_for('edit_item', item_id=item.id) }}">Edit</a>
+<form method="post" action="{{ url_for('delete_item', item_id=item.id) }}" onsubmit="return confirm('Delete this report and its claims?')"><button class="danger">Delete</button></form></div></article>
+{% else %}<div class="empty">You have no reports yet. Use “Report an item” to add one.</div>{% endfor %}</div><h2>My claims</h2><div class="cards">
+{% for claim in claims %}<article class="card"><span class="badge {{ claim.status|lower }}">{{ claim.status }}</span><h3>{{ claim.item_title }}</h3><p>{{ claim.message }}</p></article>
+{% else %}<div class="empty">No claims yet. <a href="{{ url_for('search') }}">Search reports</a></div>{% endfor %}</div>{% endblock %}
